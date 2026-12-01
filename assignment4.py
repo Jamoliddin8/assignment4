@@ -28,8 +28,8 @@ accepted=0
 rejected=0
 while True:
     sale=input("Enter a sale: ")
-    sale=sale.strip().lower()
-    if sale=="done":
+    salenew=sale.strip().lower()
+    if salenew=="done":
         break
     try:
         part, amount=handle_line(stock, sale)
@@ -41,7 +41,7 @@ while True:
         print(f"{sale} -> {error}")
     except KeyError as error:
         rejected+=1
-        b=sale.split(":")[0].strip().lower()
+        b=salenew.split(":")[0].strip().lower()
         print(f"{sale} -> unknown part '{b}'")
 print(f"Accepted sales: {accepted}")
 print(f"Rejected sales: {rejected}")
